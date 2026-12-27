@@ -6,7 +6,21 @@ class Email:
         self.body = body
         self.read = False
 
-email_obj = Email("alice@example.com", "bob@example.com", "Hello", "Hi Bob!")
+    def mark_as_read(self):
+        self.read = True
 
-print(email_obj.sender)
-print(email_obj.subject)
+class User:
+    def __init__(self, name):
+        self.name = name
+        self.inbox = Inbox()
+
+    def send_email(self, receiver, subject, body):
+        email = Email(sender = self, receiver = receiver, subject = subject, body = body)
+        receiver.inbox.receive_email(email)
+#The Inbox class will store a list of emails and provide methods to add new emails, list all emails, and manage them.
+class Inbox:
+    def __init__(self):
+        self.emails = []
+    
+    def receive_email(self, email):
+        self.emails.append(email)  
